@@ -123,7 +123,7 @@ button.pri{background:var(--azul);border-color:var(--azul);color:var(--sobre)}
     <div class="total"><span>Pago regular</span><b id="cReg"></b><span id="cDob"></span></div>
     <div><b>Meta duplicadora:</b> <span id="cAct"></span><div class="barra"><i id="cBar"></i></div><div class="mut" id="cDet" style="margin-top:4px"></div></div>
     <div class="opts" style="margin-top:0"><button class="pri" data-ej="1">Ver ejemplo</button><button data-ej="0">Poner en cero</button></div>
-    <p class="mut">El ejemplo llega justo a 75 actividades: 350 de pago regular y 700 con el × 2. Montos en soles. Solo estos seis conceptos generan bono. Es un cálculo antes de filtros y descuentos (secciones 6 a 10).</p>
+    <p class="mut">El ejemplo suma 90 actividades (instalaciones, soportes y rutinas), por encima de la meta de 75: 350 de pago regular y 700 con el × 2. Montos en soles. Solo estos seis conceptos generan bono. Es un cálculo antes de filtros y descuentos (secciones 6 a 10).</p>
   </div>
 </div></div>
 <p style="margin-top:12px">La Gerencia General podrá incorporar, modificar o eliminar conceptos de bonificación de acuerdo con las necesidades operativas o comerciales.</p>
@@ -131,7 +131,7 @@ button.pri{background:var(--azul);border-color:var(--azul);color:var(--sobre)}
 
 <section class="sec" id="s5" data-t="5. Meta duplicadora"><span class="ceja">Sección 5</span><h2>Meta duplicadora</h2>
 <p>Con la finalidad de incentivar el cumplimiento de los objetivos comerciales y operativos, la empresa podrá aplicar un factor multiplicador <b>(× 2) sobre el monto total</b> de la bonificación obtenida, siempre que la cuadrilla cumpla simultáneamente con las metas de productividad establecidas y los indicadores de calidad definidos por la empresa cliente.</p>
-<div class="clave"><b>Meta de productividad: 75 actividades en el mes.</b> Suman juntas las instalaciones (horizontal, vertical y B2B o referido) y los soportes (averías individuales con o sin cableado). Ejemplo: 50 instalaciones + 25 soportes = 75. Las rutinas suman dinero, pero no cuentan para la meta.</div>
+<div class="clave"><b>Meta de productividad: 75 actividades en el mes.</b> Suman juntas todas las actividades realizadas: instalaciones (horizontal, vertical y B2B o referido), soportes (averías individuales con o sin cableado) y actividades complementarias (rutinas). Ejemplo: 45 instalaciones + 15 soportes + 15 rutinas = 75.</div>
 <p>La aplicación del multiplicador estará sujeta a validación por parte de la Gerencia de Operaciones y la Gerencia General.</p>
 </section>
 
@@ -257,18 +257,18 @@ $('#buscar').addEventListener('input',e=>{const q=sinTilde(e.target.value.trim()
 function marcar(raiz,q){const w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT),nodos=[];while(w.nextNode())nodos.push(w.currentNode);
   for(const t of nodos){const i=sinTilde(t.data).indexOf(q);if(i<0)continue;const r=document.createRange();r.setStart(t,i);r.setEnd(t,i+q.length);const m=document.createElement('mark');r.surroundContents(m);}}
 
-/* Sección 4 y 5: tabla de bonificaciones; tipo i = instalación, s = soporte (cuentan para la meta) */
+/* Sección 4 y 5: tabla de bonificaciones; tipo i = instalación, s = soporte, r = rutina (todas cuentan para la meta) */
 const META=75;
 const T=[['hor','Instalación horizontal',5,45,'i'],['ver','Instalación vertical',4,15,'i'],['b2b','Instalación B2B o referido',7,0,'i'],
  ['ave','Reparación de averías individuales sin cableado',2,10,'s'],['rec','Reparación de averías individuales con cableado',3,5,'s'],
- ['rut','Actividades complementarias (rutinas)',2,15]];
+ ['rut','Actividades complementarias (rutinas)',2,15,'r']];
 $('#tabla').innerHTML=T.map(([k,n,b])=>k==='-'?`<tr class="sub"><td colspan="4">${n}</td></tr>`:
  `<tr><td><label for="q_${k}">${n}</label></td><td class="n">${b==null?'<span class="mut">Por definir</span>':b}</td><td><div class="paso"><button data-d="-1" data-k="${k}" aria-label="Menos ${n}">−</button><input id="q_${k}" type="number" min="0" inputmode="numeric"><button data-d="1" data-k="${k}" aria-label="Más ${n}">+</button></div></td><td class="n" id="p_${k}"></td></tr>`).join('');
 const FIL=T.filter(t=>t[0]!=='-');
-function calcTabla(){let reg=0,ni=0,ns=0;
-  for(const [k,,b,,t] of FIL){const v=Math.max(0,Math.floor(+$('#q_'+k).value||0)),p=v*(b||0);reg+=p;$('#p_'+k).textContent=p;if(t==='i')ni+=v;if(t==='s')ns+=v;}
-  const a=ni+ns;$('#tReg').textContent=reg;$('#cReg').textContent=sol(reg);
-  $('#cAct').textContent=a+' de '+META+' actividades';$('#cBar').style.width=Math.min(100,a/META*100)+'%';$('#cDet').textContent=ni+' instalaciones + '+ns+' soportes';
+function calcTabla(){let reg=0,ni=0,ns=0,nr=0;
+  for(const [k,,b,,t] of FIL){const v=Math.max(0,Math.floor(+$('#q_'+k).value||0)),p=v*(b||0);reg+=p;$('#p_'+k).textContent=p;if(t==='i')ni+=v;if(t==='s')ns+=v;if(t==='r')nr+=v;}
+  const a=ni+ns+nr;$('#tReg').textContent=reg;$('#cReg').textContent=sol(reg);
+  $('#cAct').textContent=a+' de '+META+' actividades';$('#cBar').style.width=Math.min(100,a/META*100)+'%';$('#cDet').textContent=ni+' instalaciones + '+ns+' soportes + '+nr+' rutinas';
   $('#cDob').textContent=a>=META?'Con × 2 validado por las gerencias: '+sol(reg*2):'Para el × 2 faltan '+(META-a)+' actividades';
   if(+$('#pBono').dataset.auto!==0){$('#pBono').value=reg;calcPen();}}
 const fijar=f=>{FIL.forEach(t=>$('#q_'+t[0]).value=f(t));calcTabla();};
