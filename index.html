@@ -161,10 +161,9 @@ button.pri{background:var(--azul);border-color:var(--azul);color:var(--sobre)}
 <p>El personal técnico podrá acceder a la bonificación desde su primer mes de labores, siempre que cumpla íntegramente con los requisitos establecidos en la presente política.</p>
 <h3>6.6 Sustento documentario (sin efecto)</h3>
 <p>Sección eliminada el 28/11/2026. La falta del Acta de Atención o de firmas ya no excluye el servicio del cálculo de la bonificación: cuentan todos los servicios realizados.</p>
-<h3>6.7 Garantías</h3>
-<p>Los servicios de instalación que generen un código de garantía dentro de los <b>treinta (30) días</b> posteriores a su ejecución quedarán excluidos del cálculo de bonificaciones, tanto la instalación original como la atención de la garantía correspondiente.</p>
-<p>Preferentemente, dichos servicios deberán ser atendidos por la misma cuadrilla responsable de la instalación inicial.</p>
-<div class="clave"><b>Garantías después del pago.</b> Como el bono se paga al cierre del mismo mes, una instalación puede generar su código de garantía cuando ya fue pagada. En ese caso, el monto pagado por esa instalación se descontará de la bonificación del mes siguiente. Si el bono de ese mes no alcanza, la diferencia se descontará de bonificaciones futuras.</div>
+<h3>6.7 Garantías (sin efecto)</h3>
+<p>Sección eliminada el 28/11/2026. Las instalaciones que generen un código de garantía y la atención de esa garantía se cuentan en el cálculo de bonificaciones, y ya no se descuenta lo pagado por una instalación que tuvo garantía después del pago. Las averías de infancia siguen evaluándose según la sección 6.4.</p>
+<p>Preferentemente, las garantías deberán ser atendidas por la misma cuadrilla responsable de la instalación inicial.</p>
 </section>
 
 <section class="sec" id="s7" data-t="7. Descuentos"><span class="ceja">Sección 7</span><h2>Descuentos sobre la bonificación</h2>
@@ -292,7 +291,6 @@ const EV=[['cod','Tenemos un código observado, fuera de plazo o pendiente de va
  ['ces','Ya no trabajo en la empresa en la fecha de pago','6.2','Se pierde el derecho a la bonificación.'],
  ['fal','Tengo 2 o más inasistencias injustificadas','10','No accede a la bonificación.'],
  ['mem','Tengo un memorándum o falta de conducta','8','No accede a la bonificación.'],
- ['gar','Una instalación tuvo garantía dentro de 30 días','6.7','No cuentan ni la instalación ni la atención de la garantía. Si la instalación ya se pagó, se descuenta del bono del mes siguiente.'],
  ['pen','Hay descuentos o penalidades del cliente','7 y 9','Se restan del bono; si superan el bono, quedan a futuro.']];
 const CORTA=['cod','inf','ces','fal','mem'];
 $('#chk').innerHTML=EV.map(([k,t,s])=>`<label><input type="checkbox" data-ev="${k}"><span>${t} <span class="mut">· sección ${s}</span></span></label>`).join('');
