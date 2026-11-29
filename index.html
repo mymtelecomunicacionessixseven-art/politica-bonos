@@ -132,7 +132,7 @@ button.pri{background:var(--azul);border-color:var(--azul);color:var(--sobre)}
 <section class="sec" id="s5" data-t="5. Meta duplicadora"><span class="ceja">Sección 5</span><h2>Meta duplicadora</h2>
 <p>Con la finalidad de incentivar el cumplimiento de los objetivos comerciales y operativos, la empresa podrá aplicar un factor multiplicador <b>(× 2) sobre el monto total</b> de la bonificación obtenida, siempre que la cuadrilla cumpla simultáneamente con las metas de productividad establecidas y los indicadores de calidad definidos por la empresa cliente.</p>
 <div class="clave"><b>Meta de productividad: 75 actividades en el mes.</b> Suman juntas todas las actividades realizadas: instalaciones (horizontal, vertical y B2B o referido), soportes (averías individuales con o sin cableado) y actividades complementarias (rutinas). Ejemplo: 45 instalaciones + 15 soportes + 15 rutinas = 75.</div>
-<p>La aplicación del multiplicador estará sujeta a validación por parte de la Gerencia de Operaciones y la Gerencia General.</p>
+<p>El multiplicador se aplica automáticamente al alcanzar la meta; no requiere validación adicional de las gerencias (actualizado el 28/11/2026).</p>
 </section>
 
 <section class="sec" id="s6" data-t="6. Condiciones para acceder"><span class="ceja">Sección 6</span><h2>Condiciones para acceder a la bonificación</h2>
@@ -266,7 +266,7 @@ function calcTabla(){let reg=0,ni=0,ns=0,nr=0;
   for(const [k,,b,,t] of FIL){const v=Math.max(0,Math.floor(+$('#q_'+k).value||0)),p=v*(b||0);reg+=p;$('#p_'+k).textContent=p;if(t==='i')ni+=v;if(t==='s')ns+=v;if(t==='r')nr+=v;}
   const a=ni+ns+nr;$('#tReg').textContent=reg;$('#cReg').textContent=sol(reg);
   $('#cAct').textContent=a+' de '+META+' actividades';$('#cBar').style.width=Math.min(100,a/META*100)+'%';$('#cDet').textContent=ni+' instalaciones + '+ns+' soportes + '+nr+' rutinas';
-  $('#cDob').textContent=a>=META?'Con × 2 validado por las gerencias: '+sol(reg*2):'Para el × 2 faltan '+(META-a)+' actividades';
+  $('#cDob').textContent=a>=META?'Con × 2: '+sol(reg*2):'Para el × 2 faltan '+(META-a)+' actividades';
   if(+$('#pBono').dataset.auto!==0){$('#pBono').value=reg;calcPen();}}
 const fijar=f=>{FIL.forEach(t=>$('#q_'+t[0]).value=f(t));calcTabla();};
 $('#tabla').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const n=$('#q_'+b.dataset.k);n.value=Math.max(0,(+n.value||0)+ +b.dataset.d);calcTabla();});
